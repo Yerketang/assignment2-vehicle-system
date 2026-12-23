@@ -65,6 +65,8 @@ Make sure a JDK is installed. Open a terminal in the `src` folder and run:
 ```
 javac *.java
 java Main
+
+```
 ## D. Screenshots
 
 Program output in the IntelliJ IDEA **Run** window:
