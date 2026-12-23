@@ -46,3 +46,28 @@ All three subclasses are in direct inheritance with `Vehicle`.
 
 ### Safe handling of null
 The method `displayDriverInfo()` checks `if (driver == null)` and prints "No driver assigned" instead of crashing. The fourth vehicle in `Main` has no driver to test this.
+
+## C. Instructions to Compile and Run
+
+The project was created and run in IntelliJ IDEA.
+
+1. Open IntelliJ IDEA and choose **File → Open**, then select the `assignment2-vehicle-system` folder.
+2. Open **File → Project Structure → Project** and make sure a JDK is selected in the **SDK** field.
+3. In **Project Structure → Modules**, make sure the `src` folder is marked as **Sources**.
+4. Open `src/Main.java`.
+5. Click the green **Run** triangle next to the `main` method and choose **Run 'Main.main()'**.
+6. The program output appears in the **Run** window at the bottom.
+
+### Option 2: from the terminal
+
+Make sure a JDK is installed. Open a terminal in the `src` folder and run:
+
+```
+javac *.java
+java Main
+## D. Screenshots
+
+Program output in the IntelliJ IDEA **Run** window:
+
+![Program output](docs/screenshots/output.png)
+
