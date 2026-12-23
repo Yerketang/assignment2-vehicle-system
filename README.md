@@ -9,7 +9,7 @@ The program models different types of vehicles (cars, motorcycles and trucks) an
 
 **Abstraction:** `Vehicle` is an abstract class. It has abstract methods (`startEngine`, `stopEngine`) that every subclass must implement, and concrete methods (`displayInfo`, `displayDriverInfo`) that all subclasses inherit.
 
-**Composition and aggregation:** every `Vehicle` has a `Driver` field (has-a relationship). One `Driver` object can be assigned to several vehicles (aggregation). In the program, Ali drives both the car and the motorcycle.
+**Composition and aggregation:** every `Vehicle` has a `Driver` field (has-a relationship). One `Driver` object can be assigned to several vehicles (aggregation). In the program, Ali drives both the car and the motorcycle. The driver is created outside Vehicle and can be shared, so technically this is aggregation. The assignment calls it composition in the sense that a vehicle "has a" driver.
 ## B. Class Hierarchy
 
 ```
@@ -40,7 +40,7 @@ All three subclasses are in direct inheritance with `Vehicle`.
 
 ### Access modifiers used
 - `private`: the field `driver` in `Vehicle`, and the additional fields in the subclasses. They are used only inside their own class.
-- `protected`: `brand` and `year` in `Vehicle`, so subclasses can use them directly.
+- `protected`: `brand` and `year` in `Vehicle`, so subclasses can access them.
 - default (no modifier): the method `log()` in `Vehicle`. It can be used only by classes in the same package.
 - `public`: classes, constructors and methods that other classes need.
 
@@ -48,7 +48,7 @@ All three subclasses are in direct inheritance with `Vehicle`.
 The method `displayDriverInfo()` checks `if (driver == null)` and prints "No driver assigned" instead of crashing. The fourth vehicle in `Main` has no driver to test this.
 
 ## C. Instructions to Compile and Run
-
+ ### Option 1: IntelliJ IDEA
 The project was created and run in IntelliJ IDEA.
 
 1. Open IntelliJ IDEA and choose **File → Open**, then select the `assignment2-vehicle-system` folder.
