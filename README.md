@@ -10,3 +10,39 @@ The program models different types of vehicles (cars, motorcycles and trucks) an
 **Abstraction:** `Vehicle` is an abstract class. It has abstract methods (`startEngine`, `stopEngine`) that every subclass must implement, and concrete methods (`displayInfo`, `displayDriverInfo`) that all subclasses inherit.
 
 **Composition and aggregation:** every `Vehicle` has a `Driver` field (has-a relationship). One `Driver` object can be assigned to several vehicles (aggregation). In the program, Ali drives both the car and the motorcycle.
+## B. Class Hierarchy
+
+```
+          Vehicle (abstract)
+         /       |        \
+      Car   Motorcycle   Truck
+
+   Vehicle ---has-a---> Driver
+```
+
+### Superclass: `Vehicle`
+- Fields: `brand`, `year` (protected), `driver` (private).
+- Constructor: `Vehicle(String brand, int year)`.
+- Abstract methods: `startEngine()`, `stopEngine()`.
+- Concrete methods: `displayInfo()`, `setDriver()`, `getDriver()`, `displayDriverInfo()`, `log()`.
+
+### Subclasses
+| Class | Additional fields | Constructor |
+|---|---|---|
+| `Car` | `doors`, `fuelType` | calls `super(brand, year)` |
+| `Motorcycle` | `hasSidecar` | calls `super(brand, year)` |
+| `Truck` | `capacity`, `numAxles` | calls `super(brand, year)` |
+
+All three subclasses are in direct inheritance with `Vehicle`.
+
+### Overridden methods
+`Car`, `Motorcycle` and `Truck` override `startEngine()` and `stopEngine()`. Each class prints its own message. For example, the car prints its fuel type and number of doors, and the truck prints its capacity and axles. In `Main`, the call `vehicles[i].startEngine()` runs the version that belongs to the real object (polymorphism).
+
+### Access modifiers used
+- `private`: the field `driver` in `Vehicle`, and the additional fields in the subclasses. They are used only inside their own class.
+- `protected`: `brand` and `year` in `Vehicle`, so subclasses can use them directly.
+- default (no modifier): the method `log()` in `Vehicle`. It can be used only by classes in the same package.
+- `public`: classes, constructors and methods that other classes need.
+
+### Safe handling of null
+The method `displayDriverInfo()` checks `if (driver == null)` and prints "No driver assigned" instead of crashing. The fourth vehicle in `Main` has no driver to test this.
