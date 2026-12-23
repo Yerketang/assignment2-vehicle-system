@@ -73,3 +73,12 @@ Program output in the IntelliJ IDEA **Run** window:
 
 ![Program output](docs/screenshots/output.png)
 
+
+```
+
+## E. Reflection
+
+Inheritance made the design much simpler. The fields `brand` and `year`, the constructor and the methods `displayInfo()` and `displayDriverInfo()` are written only once in `Vehicle`, and `Car`, `Motorcycle` and `Truck` reuse them. Because all vehicles have the same superclass, I could keep different types in one `Vehicle` array and process them with one loop. If I need a new type of vehicle, I only need a new subclass.
+
+Method overriding helped customize behavior. Every vehicle must start and stop its engine, but each type does it in its own way, so `startEngine()` and `stopEngine()` are abstract in `Vehicle` and implemented in each subclass. The main challenge with access modifiers was choosing the right level. `protected` lets subclasses use `brand` and `year` directly, but it also opens them to the whole package, so I kept the `driver` field private. The default modifier on `log()` was confusing at first, because it works only inside the same package. While running the project in IntelliJ, I also had to set up the JDK and mark the `src` folder as Sources before the program could run.
+
